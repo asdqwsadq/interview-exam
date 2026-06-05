@@ -1,0 +1,32 @@
+[project]
+name = "enterprise-qa"
+version = "1.0.0"
+description = "企业智能问答助手 — 笔试题实现"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0", "fastapi>=0.110.0", "uvicorn[standard]>=0.27.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "httpx>=0.27.0"]
+
+[project.scripts]
+enterprise-qa = "enterprise_qa.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["enterprise_qa"]
+omit = [
+    "*/__main__.py",
+]
+
+[tool.coverage.report]
+fail_under = 88

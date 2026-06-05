@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业智能问答助手</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">QA</div>
+        <div>
+          <h1>企业问答</h1>
+          <p class="subtitle">SQLite + 知识库</p>
+        </div>
+      </div>
+
+      <div class="meta" id="health-meta">
+        <span class="dot loading"></span> 连接中…
+      </div>
+
+      <section class="panel">
+        <h2>快捷用例</h2>
+        <div class="chips" id="quick-chips"></div>
+      </section>
+
+      <section class="panel">
+        <h2>选项</h2>
+        <label class="toggle">
+          <input type="checkbox" id="verbose" />
+          <span>Audit Log（服务端 stderr）</span>
+        </label>
+        <button type="button" class="btn secondary" id="reset-btn">重置多轮会话</button>
+      </section>
+
+      <footer class="sidebar-foot">
+        <p>固定日期 2026-03-27</p>
+        <p>主路径零 LLM</p>
+      </footer>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <h2>对话测试</h2>
+        <p>输入自然语言问题，答案带来源标注</p>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="msg assistant welcome">
+          <div class="bubble">
+            <p>你好，我是企业智能问答助手。你可以：</p>
+            <ul>
+              <li>点击左侧快捷用例（T01–T12）</li>
+              <li>或直接输入问题，如「王五符合晋升条件吗？」</li>
+              <li>支持多轮追问：「那张三呢？」</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea
+          id="question"
+          rows="2"
+          placeholder="输入问题，Enter 发送，Shift+Enter 换行"
+          autofocus
+        ></textarea>
+        <button type="submit" class="btn primary" id="send-btn">发送</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
